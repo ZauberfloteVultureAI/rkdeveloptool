@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Cross-build tupi_vins and run its regression tests under QEMU.
-#   vulture-build [aarch64|armhf] [fast|extended|none]
+#   vulture-build [armhf|aarch64] [fast|extended|none]
+# armhf is the RV1106G3 (Cortex-A7); it is the default.
 # Run from the tupi_vins checkout. Output goes to build-<arch>/.
 set -euo pipefail
 
-arch="${1:-aarch64}"
+arch="${1:-${VULTURE_ARCH:-armhf}}"
+[[ "$arch" == arm64 ]] && arch=aarch64
 suite="${2:-fast}"
 cmake_dir="${VULTURE_CMAKE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/cmake}"
 build="build-$arch"
